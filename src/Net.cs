@@ -344,6 +344,7 @@ namespace MissileIng
                 foreach (Offer o in Offers)
                 {
                     b.Append("<a class='file' href='/" + Token + "/f/" + o.Id + "'>");
+                    b.Append("<b class='act'>" + Enc(Action(o.Name)) + "</b>");
                     b.Append("<strong>" + Enc(o.Name) + "</strong><span>" + Enc(SizeText(o.Size)) + "</span></a>");
                 }
             }
@@ -390,6 +391,7 @@ namespace MissileIng
                 ".lead{color:#9AA8B5}" +
                 ".file,button,.pick{display:block;background:#151B21;color:#F2F5F7;text-decoration:none;padding:16px 16px;margin:0 0 10px;" +
                 "clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}" +
+                ".act{display:block;color:#2EE6C8;font:700 22px/1 Bahnschrift,'Segoe UI',sans-serif;letter-spacing:.03em;text-transform:uppercase;margin:0 0 8px}" +
                 ".file span{display:block;color:#9AA8B5;margin-top:4px}" +
                 "button,.pick{width:100%;border:0;font:600 16px 'Segoe UI',sans-serif;background:#2EE6C8;color:#041614;text-align:center}" +
                 ".pick{background:#222B34;color:#F2F5F7;margin-bottom:12px}" +
@@ -428,6 +430,15 @@ namespace MissileIng
             StringBuilder s = new StringBuilder(16);
             foreach (byte x in b) s.Append(x.ToString("x2"));
             return s.ToString();
+        }
+
+        public static string Action(string name)
+        {
+            string e = Path.GetExtension(name ?? "").ToLowerInvariant();
+            if (e == ".mp4" || e == ".m4v" || e == ".mov" || e == ".webm" || e == ".mkv" || e == ".avi") return L.T("Download video|Κατέβασε βίντεο");
+            if (e == ".jpg" || e == ".jpeg" || e == ".png" || e == ".gif" || e == ".webp" || e == ".heic") return L.T("Download photo|Κατέβασε φωτογραφία");
+            if (e == ".mp3" || e == ".wav" || e == ".m4a" || e == ".aac") return L.T("Download audio|Κατέβασε ήχο");
+            return L.T("Download file|Κατέβασε αρχείο");
         }
 
         public static string SizeText(long n)

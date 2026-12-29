@@ -33,6 +33,7 @@ namespace MissileIng
                 report.AppendLine("send " + net.Url);
                 string page = HttpGet(net.Url);
                 if (page.IndexOf("clip.mp4") < 0) { ok = false; report.AppendLine("send page missing file"); }
+                if (page.IndexOf("Download video") < 0 && page.IndexOf("Κατέβασε βίντεο") < 0) { ok = false; report.AppendLine("send page missing download"); }
                 string body = HttpGet(net.Url + "/f/1");
                 if (body != "fake-video-bytes-0123456789") { ok = false; report.AppendLine("download mismatch: " + body); }
                 string missing = HttpGet("http://127.0.0.1:" + net.Port + "/nope");

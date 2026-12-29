@@ -38,6 +38,7 @@ namespace MissileIng
         readonly Settings settings;
         readonly bool demo;
         readonly ObservableCollection<FileRow> rows = new ObservableCollection<FileRow>();
+        readonly ObservableCollection<FileRow> phone = new ObservableCollection<FileRow>();
         readonly List<string> picked = new List<string>();
         readonly DispatcherTimer timer = new DispatcherTimer(DispatcherPriority.Background);
         readonly Net net = new Net();
@@ -72,6 +73,7 @@ namespace MissileIng
 
             Get<TextBlock>("Caption").Text = L.T("by ATLAS-XV, alpha|από ATLAS-XV, alpha");
             Get<ItemsControl>("Files").ItemsSource = rows;
+            Get<ItemsControl>("Phone").ItemsSource = phone;
             Get<QrView>("Qr").Empty = L.T("The QR appears here when you start.|Το QR εμφανίζεται εδώ όταν ξεκινήσεις.");
             Get<Button>("Lang").Content = L.Greek ? "English" : "Ελληνικά";
 
@@ -252,11 +254,15 @@ namespace MissileIng
             if (net.Live)
             {
                 Get<TextBlock>("Headline").Text = mode == Mode.Send ? L.T("SENDING|ΣΤΕΛΝΕΙ") : L.T("WAITING|ΠΕΡΙΜΕΝΕΙ");
-                Get<TextBlock>("Message").Text = L.T("Scan the QR with the camera of the iPhone or Android. Both must be on the same Wi-Fi.|Σκάναρε το QR με την κάμερα του iPhone ή του Android. Και τα δύο στο ίδιο Wi-Fi.");
+                Get<TextBlock>("Message").Text = mode == Mode.Send
+                    ? L.T("The phone opens this page. Tap Download.|Το κινητό ανοίγει αυτή τη σελίδα. Πάτα Κατέβασε.")
+                    : L.T("The phone opens a page to send files here.|Το κινητό ανοίγει σελίδα για να στείλει αρχεία εδώ.");
                 Get<TextBlock>("GoHead").Text = L.T("STOP|ΣΤΟΠ");
                 Get<TextBlock>("GoSub").Text = L.T("and close the local link|και κλείσιμο της τοπικής σύνδεσης");
-                Get<TextBlock>("Url").Text = net.Url;
-                Get<TextBlock>("Where").Text = L.F("This PC: {0}|Αυτό το PC: {0}", net.Address);
+                Get<TextBlock>("Url").Text = "";
+                Get<TextBlock>("Where").Text = mode == Mode.Send
+                    ? L.T("The page the phone opens|Η σελίδα που ανοίγει το κινητό")
+                    : L.F("This PC: {0}|Αυτό το PC: {0}", net.Address);
                 Get<Button>("Copy").Visibility = Visibility.Visible;
                 Get<Button>("NextIp").Visibility = addresses.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -282,6 +288,22 @@ namespace MissileIng
         void RefreshLists()
         {
             rows.Clear();
+            phone.Clear();
+            bool showPage = (net.Live || demo) && mode == Mode.Send && (demo || picked.Count > 0);
+            Get<ItemsControl>("Phone").Visibility = showPage ? Visibility.Visible : Visibility.Collapsed;
+            if (demo && mode == Mode.Send)
+            {
+                phone.Add(new FileRow { Name = "holiday.mp4", Size = "84.2 MB", Status = L.T("Download video|Κατέβασε βίντεο") });
+                phone.Add(new FileRow { Name = "notes.pdf", Size = "1.1 MB", Status = L.T("Download file|Κατέβασε αρχείο") });
+            }
+            else if (net.Live && mode == Mode.Send)
+            {
+                foreach (string path in picked)
+                {
+                    FileInfo info = new FileInfo(path);
+                    phone.Add(new FileRow { Name = info.Name, Size = info.Exists ? Net.SizeText(info.Length) : "", Status = Net.Action(info.Name) });
+                }
+            }
             if (demo && mode == Mode.Send)
             {
                 rows.Add(new FileRow { Name = "holiday.mp4", Size = "84.2 MB", Status = L.T("Ready|Έτοιμο") });
@@ -316,11 +338,11 @@ namespace MissileIng
             string url = "http://192.168.1.20:17890/a1b2c3d4e5f60718";
             Get<QrView>("Qr").Show(Qr.Encode(url));
             Get<TextBlock>("Headline").Text = L.T("SENDING|ΣΤΕΛΝΕΙ");
-            Get<TextBlock>("Message").Text = L.T("Scan the QR with the camera of the iPhone or Android. Both must be on the same Wi-Fi.|Σκάναρε το QR με την κάμερα του iPhone ή του Android. Και τα δύο στο ίδιο Wi-Fi.");
+            Get<TextBlock>("Message").Text = L.T("The phone opens this page. Tap Download.|Το κινητό ανοίγει αυτή τη σελίδα. Πάτα Κατέβασε.");
             Get<TextBlock>("GoHead").Text = L.T("STOP|ΣΤΟΠ");
             Get<TextBlock>("GoSub").Text = L.T("and close the local link|και κλείσιμο της τοπικής σύνδεσης");
-            Get<TextBlock>("Url").Text = url;
-            Get<TextBlock>("Where").Text = L.T("This PC: 192.168.1.20|Αυτό το PC: 192.168.1.20");
+            Get<TextBlock>("Url").Text = "";
+            Get<TextBlock>("Where").Text = L.T("The page the phone opens|Η σελίδα που ανοίγει το κινητό");
             Get<TextBlock>("Caption").Text = L.T("demo|επίδειξη");
             Get<Meter>("Meter").Level = 0.42;
             Get<TextBlock>("Moved").Text = "35.8 MB / 85.3 MB";
