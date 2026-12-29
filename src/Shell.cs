@@ -259,10 +259,9 @@ namespace MissileIng
                     : L.T("The phone opens a page to send files here.|Το κινητό ανοίγει σελίδα για να στείλει αρχεία εδώ.");
                 Get<TextBlock>("GoHead").Text = L.T("STOP|ΣΤΟΠ");
                 Get<TextBlock>("GoSub").Text = L.T("and close the local link|και κλείσιμο της τοπικής σύνδεσης");
-                Get<TextBlock>("Url").Text = "";
-                Get<TextBlock>("Where").Text = mode == Mode.Send
-                    ? L.T("The page the phone opens|Η σελίδα που ανοίγει το κινητό")
-                    : L.F("This PC: {0}|Αυτό το PC: {0}", net.Address);
+                Get<TextBlock>("Url").Text = net.Url;
+                Get<TextBlock>("Url").Visibility = Visibility.Visible;
+                Get<TextBlock>("Where").Text = L.F("Open this on the other device, same Wi-Fi.|Άνοιξε αυτό στην άλλη συσκευή, στο ίδιο Wi-Fi.");
                 Get<Button>("Copy").Visibility = Visibility.Visible;
                 Get<Button>("NextIp").Visibility = addresses.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -275,13 +274,14 @@ namespace MissileIng
                 Get<TextBlock>("GoHead").Text = L.T("START|ΕΝΑΡΞΗ");
                 Get<TextBlock>("GoSub").Text = mode == Mode.Send ? L.T("show the QR and wait for the phone|δείξε το QR και περίμενε το κινητό") : L.T("show the QR so the phone can send|δείξε το QR για να στείλει το κινητό");
                 Get<TextBlock>("Url").Text = "";
+                Get<TextBlock>("Url").Visibility = Visibility.Collapsed;
                 Get<TextBlock>("Where").Text = addresses.Count == 0 ? L.T("No local address yet.|Καμία τοπική διεύθυνση ακόμα.") : L.F("This PC: {0}|Αυτό το PC: {0}", addresses[Math.Min(addressAt, addresses.Count - 1)]);
                 Get<Button>("Copy").Visibility = Visibility.Collapsed;
                 Get<Button>("NextIp").Visibility = addresses.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
                 Get<Meter>("Meter").Level = 0;
                 Get<TextBlock>("Moved").Text = "";
             }
-            Get<TextBlock>("Help").Text = L.T("Only the local network. The phone needs no app: iPhone and Android open the page in the browser. If Windows asks about the firewall, allow private networks.|Μόνο τοπικό δίκτυο. Το κινητό δεν θέλει εφαρμογή: iPhone και Android ανοίγουν τη σελίδα στον browser. Αν τα Windows ρωτήσουν για το τείχος, επίτρεψε τα ιδιωτικά δίκτυα.");
+            Get<TextBlock>("Help").Text = L.T("Only the local network. The other device must be on the same Wi-Fi. If the page does not open there, allow Missile-Ing in the Windows firewall, including public networks.|Μόνο τοπικό δίκτυο. Η άλλη συσκευή πρέπει να είναι στο ίδιο Wi-Fi. Αν η σελίδα δεν ανοίγει εκεί, επίτρεψε το Missile-Ing στο τείχος των Windows, και στα δημόσια δίκτυα.");
             RefreshLists();
         }
 
@@ -342,7 +342,9 @@ namespace MissileIng
             Get<TextBlock>("GoHead").Text = L.T("STOP|ΣΤΟΠ");
             Get<TextBlock>("GoSub").Text = L.T("and close the local link|και κλείσιμο της τοπικής σύνδεσης");
             Get<TextBlock>("Url").Text = "";
-            Get<TextBlock>("Where").Text = L.T("The page the phone opens|Η σελίδα που ανοίγει το κινητό");
+            Get<TextBlock>("Where").Text = L.T("Open this on the other device, same Wi-Fi.|Άνοιξε αυτό στην άλλη συσκευή, στο ίδιο Wi-Fi.");
+            Get<TextBlock>("Url").Visibility = Visibility.Visible;
+            Get<TextBlock>("Url").Text = url;
             Get<TextBlock>("Caption").Text = L.T("demo|επίδειξη");
             Get<Meter>("Meter").Level = 0.42;
             Get<TextBlock>("Moved").Text = "35.8 MB / 85.3 MB";

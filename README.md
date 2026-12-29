@@ -21,7 +21,8 @@ The phone and the PC must be on the same Wi-Fi, or the phone on the Wi-Fi of thi
 
 ## Good to know
 
-- If Windows asks about the firewall, allow private networks. That is the Wi-Fi at home.
+- If Windows asks about the firewall, allow Missile-Ing. If Windows marked the home Wi-Fi as a public network, allow public networks too, or the phone cannot open the page.
+- The phone page says Download video, Download photo, Download audio or Download file. The same page is shown in the window.
 - Anyone on the same network who has the QR can open the page, until you press STOP or close Missile-Ing.
 - A very large video can take a while. Leave both screens on.
 - So far it has been tried on one PC, with Windows 10. Reports are welcome.

@@ -166,17 +166,17 @@
     </Grid>
 
     <Grid Grid.Row="1" Grid.Column="2">
-      <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <a:QrView x:Name="Qr"/>
       <ItemsControl x:Name="Phone" Grid.Row="1" ItemTemplate="{StaticResource PhoneCard}" Margin="0,14,0,0" Focusable="False" Visibility="Collapsed"/>
-      <TextBlock x:Name="Url" Grid.Row="1" Style="{StaticResource Small}" Margin="0,14,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
-      <DockPanel Grid.Row="2" Margin="0,8,0,0">
+      <TextBlock x:Name="Url" Grid.Row="2" Style="{StaticResource Small}" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+      <DockPanel Grid.Row="3" Margin="0,8,0,0">
         <Button x:Name="Copy" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{a:S 'Copy|Αντιγραφή'}" Margin="14,0,0,0"/>
         <Button x:Name="NextIp" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{a:S 'Other address|Άλλη διεύθυνση'}" Margin="14,0,0,0"/>
         <TextBlock x:Name="Where" Foreground="{StaticResource Dim}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
       </DockPanel>
-      <TextBlock x:Name="Help" Grid.Row="3" Style="{StaticResource Small}" Margin="0,12,0,0"/>
-      <TextBlock x:Name="Moved" Grid.Row="4" Style="{StaticResource Label}" Margin="0,10,0,0"/>
+      <TextBlock x:Name="Help" Grid.Row="4" Style="{StaticResource Small}" Margin="0,12,0,0"/>
+      <TextBlock x:Name="Moved" Grid.Row="5" Style="{StaticResource Label}" Margin="0,10,0,0"/>
     </Grid>
   </Grid>
 </Window>

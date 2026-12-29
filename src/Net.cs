@@ -50,6 +50,9 @@ namespace MissileIng
                 {
                     if (nic.OperationalStatus != OperationalStatus.Up) continue;
                     if (nic.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
+                    if (nic.NetworkInterfaceType == NetworkInterfaceType.Tunnel) continue;
+                    string nicName = ((nic.Name ?? "") + " " + (nic.Description ?? "")).ToLowerInvariant();
+                    if (nicName.Contains("nordlynx") || nicName.Contains("nordvpn") || nicName.Contains("tailscale") || nicName.Contains("openvpn") || nicName.Contains("wireguard") || nicName.Contains("wintun") || nicName.Contains("tap-") || nicName.Contains("vpn")) continue;
                     IPInterfaceProperties props = nic.GetIPProperties();
                     bool gateway = false;
                     foreach (GatewayIPAddressInformation g in props.GatewayAddresses)
@@ -116,6 +119,12 @@ namespace MissileIng
                     listeners.Clear();
                     ListenOn(bind, port);
                     if (!IPAddress.IsLoopback(bind)) ListenOn(IPAddress.Loopback, port);
+                    foreach (string extra in Addresses())
+                    {
+                        IPAddress other;
+                        if (!IPAddress.TryParse(extra, out other) || other.Equals(bind) || IPAddress.IsLoopback(other)) continue;
+                        try { ListenOn(other, port); } catch (Exception) { }
+                    }
                     Port = port;
                     last = null;
                     break;
