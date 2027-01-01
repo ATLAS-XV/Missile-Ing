@@ -20,6 +20,6 @@ The [MIT licence](LICENSE) covers the code. It does not give permission to use t
 
 ## Official source
 
-Only a release published by ATLAS-XV is official.
+Only a release published by ATLAS-XV is official. The website is https://darkhorizonproject.com.
 
 The QR drawing in `src/Qr.cs` follows the library of Project Nayuki, also under the MIT licence: https://www.nayuki.io/page/qr-code-generator-library

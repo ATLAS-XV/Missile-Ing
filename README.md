@@ -4,7 +4,7 @@
 
 Put a file, a video, anything on the PC. A QR appears. Scan it with an iPhone or an Android, and the file moves. The other way works too: the phone sends, the PC receives. Free and open source, for Windows 10 and 11, by ATLAS-XV. **This is an alpha.**
 
-[Ελληνικά](README.el.md) · **[Get it with Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [All releases](https://github.com/ATLAS-XV/Missile-Ing/releases)
+[Ελληνικά](README.el.md) · **[Get it with Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Website](https://darkhorizonproject.com/missile-ing/) · [All releases](https://github.com/ATLAS-XV/Missile-Ing/releases)
 
 ![The Missile-Ing window: a QR for two sample files, ready to scan with a phone](pictures/main.png)
 

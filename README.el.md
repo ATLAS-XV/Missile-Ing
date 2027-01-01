@@ -4,7 +4,7 @@
 
 Βάζεις αρχείο, βίντεο, οτιδήποτε στο PC. Βγαίνει QR. Το σκανάρεις με iPhone ή Android και το αρχείο φεύγει. Και ανάποδα: το κινητό στέλνει, το PC το παίρνει. Δωρεάν και ανοιχτού κώδικα, για Windows 10 και 11, από τον ATLAS-XV. **Είναι alpha.**
 
-[English](README.md) · **[Πάρε το με το Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Missile-Ing/releases)
+[English](README.md) · **[Πάρε το με το Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Το site](https://darkhorizonproject.com/missile-ing/) · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Missile-Ing/releases)
 
 ![Το παράθυρο του Missile-Ing: ένα QR για δύο αρχεία-παραδείγματα, έτοιμο να το σκανάρει το κινητό](pictures/main.el.png)
 
